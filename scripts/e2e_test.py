@@ -1,13 +1,14 @@
 import os
 import re
 import time
+from pathlib import Path
 import requests
 import jwt
 
 # Load .env
 env = {}
-env_path = r"C:\Users\user\Desktop\edgardo001.github.com\app-workflow-spring-angular\.env"
-if os.path.exists(env_path):
+env_path = Path(__file__).resolve().parent.parent / ".env"
+if env_path.exists():
     with open(env_path, "r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
